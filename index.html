@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Pereira de Oliveira | Student ID 76098</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f0f2f5;
+margin:0;
+}
+
+h1{
+text-align:center;
+margin-top:40px;
+}
+
+.label-above{
+max-width:480px;
+margin:40px auto;
+padding:32px;
+background:#f9f9f9;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+margin-bottom:20px;
+}
+
+.form-group label{
+font-weight:bold;
+margin-bottom:6px;
+}
+
+.form-group input{
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.error-text{
+color:red;
+font-size:14px;
+display:none;
+margin-top:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#output{
+text-align:center;
+margin:12px auto;
+max-width:480px;
+background:lightgreen;
+border:1px solid green;
+padding:12px;
+border-radius:5px;
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Student Login Form</h1>
+
+<form id="contactForm" class="label-above">
+
+<div class="form-group">
+<label for="firstName">First Name</label>
+<input type="text" id="firstName" placeholder="e.g., John">
+<span id="firstNameError" class="error-text">First name is required.</span>
+</div>
+
+<div class="form-group">
+<label for="lastName">Last Name</label>
+<input type="text" id="lastName" placeholder="e.g., Smith">
+<span id="lastNameError" class="error-text">Last name is required.</span>
+</div>
+
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email" placeholder="e.g., john@email.com">
+<span id="emailError" class="error-text">Please enter a valid email.</span>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<input type="password" id="password" placeholder="**********">
+<span id="passwordError" class="error-text">Password must be at least 8 characters.</span>
+</div>
+
+<div class="form-group">
+<label for="studentId">Student ID</label>
+<input type="number" id="studentId" placeholder="10000-99999">
+<span id="studentIdError" class="error-text">ID must be between 10000 and 99999.</span>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p id="output">Login successful! Welcome student.</p>
+
+<script>
+
+const contactForm = document.getElementById("contactForm");
+const output = document.getElementById("output");
+
+function validateEmail(email){
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+return emailPattern.test(email);
+}
+
+function validatePassword(password){
+return password.length >= 8;
+}
+
+function hideAllErrors(){
+document.querySelectorAll(".error-text").forEach(error => {
+error.style.display = "none";
+});
+}
+
+contactForm.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let isValid = true;
+
+const firstName = document.getElementById("firstName").value.trim();
+const lastName = document.getElementById("lastName").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value.trim();
+const studentId = document.getElementById("studentId").value.trim();
+
+hideAllErrors();
+
+if(firstName === ""){
+document.getElementById("firstNameError").style.display = "block";
+isValid = false;
+}
+
+if(lastName === ""){
+document.getElementById("lastNameError").style.display = "block";
+isValid = false;
+}
+
+if(!validateEmail(email)){
+document.getElementById("emailError").style.display = "block";
+isValid = false;
+}
+
+if(!validatePassword(password)){
+document.getElementById("passwordError").style.display = "block";
+isValid = false;
+}
+
+if(studentId === "" || studentId < 10000 || studentId > 99999){
+document.getElementById("studentIdError").style.display = "block";
+isValid = false;
+}
+
+if(!isValid) return;
+
+contactForm.reset();
+hideAllErrors();
+contactForm.style.display = "none";
+output.style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>
